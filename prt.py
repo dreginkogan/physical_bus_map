@@ -50,6 +50,11 @@ def update_state_from_prt(state: State):
                     f"http://realtime.portauthority.org/bustime/api/v3/getvehicles?key={PRT_API_KEY}&rt={routes_list}&rtpidatafeed=Port Authority Bus"
                     ).text, force_list=('vehicle',))
 
+        vehicle_data = xmltodict.parse(
+                            requests.get(
+                            f"http://realtime.portauthority.org/bustime/api/v3/getvehicles?key={PRT_API_KEY}&rt={routes_list}&rtpidatafeed=Port Authority Bus"
+                            ).text)
+
         # TODO make it so this ^ doesnt rely on xmltodict
         # TODO write json for bus stops to get estimates
         # or maybe make it its own file?
@@ -70,6 +75,7 @@ def update_state_from_prt(state: State):
 
     except Exception as e:
         print(f"Error: {e}")
+        # Error: 'vehicle'
 
 
     # state.busses
