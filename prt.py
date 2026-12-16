@@ -54,10 +54,9 @@ def update_state_from_prt(state: State):
                             requests.get(
                             f"http://realtime.portauthority.org/bustime/api/v3/getvehicles?key={PRT_API_KEY}&rt={routes_list}&rtpidatafeed=Port Authority Bus"
                             ).text)
+        # doesn't appear to fix things
 
-        # TODO make it so this ^ doesnt rely on xmltodict
-        # TODO write json for bus stops to get estimates
-        # or maybe make it its own file?
+        print("gets here")
 
         # remove vehicles outside of geographic bounds from dict
         vehicles_list = purge_outside_busses(vehicle_data["bustime-response"]["vehicle"], map_corners)

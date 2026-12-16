@@ -6,6 +6,4 @@
 
 # PRT_API_KEY = os.getenv("PRT_API_KEY")
 
-
 PRT_API_KEY = open("apikey.txt").read()
-print(PRT_API_KEY)
