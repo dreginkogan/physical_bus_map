@@ -43,24 +43,15 @@ def update_state_from_prt(state: State):
     routes_list = ",".join([route for route in routes_dict])
 
     try:
-
-        # is it fine to just have this all be one blob? might be easier to break it up for debugging purposes.
-        # vehicle_data = xmltodict.parse(
-        #             requests.get(
-        #             f"http://realtime.portauthority.org/bustime/api/v3/getvehicles?key={PRT_API_KEY}&rt={routes_list}&rtpidatafeed=Port Authority Bus"
-        #             ).text, force_list=('vehicle',))
-
         vehicle_data = xmltodict.parse(
-                            requests.get(
-                            f"http://realtime.portauthority.org/bustime/api/v3/getvehicles?key={PRT_API_KEY}&rt={routes_list}&rtpidatafeed=Port Authority Bus"
-                            ).text)
-        # doesn't appear to fix things
-
-        print("gets here")
+                    requests.get(
+                    f"http://realtime.portauthority.org/bustime/api/v3/getvehicles?key={PRT_API_KEY}&rt={routes_list}&rtpidatafeed=Port Authority Bus"
+                    ).text, force_list=('vehicle',))
 
         # remove vehicles outside of geographic bounds from dict
-        vehicles_list = purge_outside_busses(vehicle_data["bustime-response"]["vehicle"], map_corners)
-        # vehicles_list = vehicle_data["bustime-response"]["vehicle"]
+        # vehicles_list = purge_outside_busses(vehicle_data["bustime-response"]["vehicle"], map_corners)
+        vehicles_list = vehicle_data["bustime-response"]["vehicle"]
+        print("got here")
 
         # DEBUG
         # print("the vehicles that are in the map irl arn are:")
