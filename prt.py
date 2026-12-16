@@ -48,6 +48,7 @@ def update_state_from_prt(state: State):
                     f"http://realtime.portauthority.org/bustime/api/v3/getvehicles?key={PRT_API_KEY}&rt={routes_list}&rtpidatafeed=Port Authority Bus"
                     ).text, force_list=('vehicle',))
 
+        print(vehicle_data)
         # remove vehicles outside of geographic bounds from dict
         #vehicles_list = purge_outside_busses(vehicle_data["bustime-response"]["vehicle"], map_corners)
         vehicles_list = purge_outside_busses(vehicle_data["bustime-response"], map_corners)
