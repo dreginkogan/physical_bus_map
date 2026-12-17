@@ -39,6 +39,9 @@ def purge_outside_busses(vehicles, corners):
 
     return new_vehicles_list
 
+def closest_stop(home_coords):
+    pass
+
 def update_state_from_prt(state: State):
     routes_list = ",".join([route for route in routes_dict])
 

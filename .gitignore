@@ -4,3 +4,6 @@ local
 __pycache__/
 venv/
 apikey.txt
+test_scripts/test.py
+test.py
+home_coords.txt
