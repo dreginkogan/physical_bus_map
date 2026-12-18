@@ -9,9 +9,17 @@ from state import State, StateManager
 from load_api_key import PRT_API_KEY
 
 with open('routes.json') as f:
-    routes_dict = json.load(f)["ROUTES"]
+    routes_data = json.load(f)
+    routes_dict = routes_data["ROUTES"]
+    routes_list = ",".join([route for route in routes_dict])
 
 map_corners = [(40.467143, -79.955775), (40.456565, -79.938941)]
+
+# get list of stop ids
+stp_ids = []
+for route in routes_dict.keys():
+    stp_ids.append(routes_dict[route]["INBOUNDSTPID"])
+    stp_ids.append(routes_dict[route]["OUTBOUNDSTPID"])
 
 def purge_outside_busses(vehicles, corners):
     """Returns a dict with busses that are only within the physical bounds of the map
@@ -39,11 +47,8 @@ def purge_outside_busses(vehicles, corners):
 
     return new_vehicles_list
 
-def closest_stop(home_coords):
-    pass
-
 def update_state_from_prt(state: State):
-    routes_list = ",".join([route for route in routes_dict])
+    # routes_list = ",".join([route for route in routes_dict])
 
     try:
         vehicle_data = xmltodict.parse(
@@ -59,6 +64,16 @@ def update_state_from_prt(state: State):
         # for vehicle in vehicles_list:
         #     print(f"The Humble {vehicle["rt"]} heading {vehicle["rtdir"]}")
         # print()
+        
+        stp_ids_list = ",".join([stop for stop in stp_ids])
+        print(stp_ids_list)
+        predictions_data = xmltodict.parse(
+                        requests.get(
+                            f""
+                        )
+        )
+
+
 
         state.busses = vehicles_list
         #state.estimates = blablabla blebleble
@@ -74,7 +89,7 @@ def prt_loop(state_mgr: StateManager):
         with state_mgr as state:
             update_state_from_prt(state)
 
-            update_interval = 5 # TODO: modify interval depending on situational factors
+            update_interval = 15 # TODO: modify interval depending on situational factors
 
             state.last_state_update = time()
             state.state_update_interval = update_interval
