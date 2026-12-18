@@ -11,7 +11,7 @@ LED_PIN = board.D18 # fyi this has to run on rpi, will throw errors if just ran 
 LED_COUNT = 362
 BRIGHTNESS = 0.6
 
-stop_color = "FFFFFF" # make stops white for now, temporary
+stop_color = "CCCCCC" # make stops white for now, temporary
 
 # auto_write = False means that changes won't show until pixels.show() is called
 pixels = neopixel.NeoPixel(LED_PIN, LED_COUNT, brightness=BRIGHTNESS, auto_write=False)
