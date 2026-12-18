@@ -1,5 +1,5 @@
-import digit_display
+from digit_display import DigitDisplay
 
-display = digit_display.DigitDisplay(["88"])
+display = DigitDisplay(["88"])
 
 display.display_estimate("88", 26, 27)
