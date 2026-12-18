@@ -65,17 +65,17 @@ def update_state_from_prt(state: State):
         #     print(f"The Humble {vehicle["rt"]} heading {vehicle["rtdir"]}")
         # print()
         
-        stp_ids_list = ",".join([stop for stop in stp_ids]) # this works
+        stp_ids_list = ",".join([stop for stop in stp_ids])
 
         predictions_data = xmltodict.parse(
                         requests.get(
-                            f"http://realtime.portauthority.org/bustime/api/v3/getvehicles?key={PRT_API_KEY}&stpid={stp_ids_list}&rt={routes_list}&rtpidatafeed=Port Authority Bus"
+                            f"http://realtime.portauthority.org/bustime/api/v3/getpredictions?key={PRT_API_KEY}&stpid={stp_ids_list}&rt={routes_list}&rtpidatafeed=Port Authority Bus"
                         ).text
-        )
+        ) # this works, now i just need to extract the data I want
 
         print(predictions_data)
 
-
+        # estimates should be a dict. provides estimate for both inbound and outbound
 
         state.busses = vehicles_list
         #state.estimates = blablabla blebleble
