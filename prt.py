@@ -69,7 +69,7 @@ def update_state_from_prt(state: State):
 
         predictions_data = xmltodict.parse(
                         requests.get(
-                            f"http://realtime.portauthority.org/bustime/api/v3/getvehicles?key={PRT_API_KEY}&stpid={stp_ids_list}&rtpidatafeed=Port Authority Bus"
+                            f"http://realtime.portauthority.org/bustime/api/v3/getvehicles?key={PRT_API_KEY}&stpid={stp_ids_list}&rt={routes_list}&rtpidatafeed=Port Authority Bus"
                         ).text
         )
 
