@@ -65,13 +65,15 @@ def update_state_from_prt(state: State):
         #     print(f"The Humble {vehicle["rt"]} heading {vehicle["rtdir"]}")
         # print()
         
-        stp_ids_list = ",".join([stop for stop in stp_ids])
-        print(stp_ids_list)
+        stp_ids_list = ",".join([stop for stop in stp_ids]) # this works
+
         predictions_data = xmltodict.parse(
                         requests.get(
-                            f""
-                        )
+                            f"http://realtime.portauthority.org/bustime/api/v3/getvehicles?key={PRT_API_KEY}&stpid={stp_ids_list}&rtpidatafeed=Port Authority Bus"
+                        ).text
         )
+
+        print(predictions_data)
 
 
 
