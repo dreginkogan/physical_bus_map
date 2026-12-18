@@ -1,7 +1,7 @@
 import tm1637
 import time
 
-tm = tm1637.TM1637(18, dio=17)
+tm = tm1637.TM1637(clk=27, dio=17)
 clear = [0, 0, 0, 0]
 
 tm.write(clear)
