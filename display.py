@@ -11,6 +11,8 @@ LED_PIN = board.D18 # fyi this has to run on rpi, will throw errors if just ran 
 LED_COUNT = 362
 BRIGHTNESS = 0.6
 
+stop_color = "FFFFFF" # make stops white for now, temporary
+
 # auto_write = False means that changes won't show until pixels.show() is called
 pixels = neopixel.NeoPixel(LED_PIN, LED_COUNT, brightness=BRIGHTNESS, auto_write=False)
 
@@ -45,8 +47,11 @@ def update_display(state: State):
         print(f"Lighting {leds_to_light} the color {color} for route {bus_rt} heading {bus_dir} at ({bus_lat}, {bus_lon})")
         
         stop_coord = get_stop_coords(bus["rt"], bus["rtdir"])
-        print(stop_coord)
+        # light these in white for now
+        stop_leds, _ = coords_to_led(bus_rt, bus_dir, stop_coord[0], stop_coord[1])
 
+        for led in stop_leds:
+            pixels[led] = hex_to_rgb(stop_color)
 
         for led in leds_to_light:
             pixels[led] = hex_to_rgb(color)
