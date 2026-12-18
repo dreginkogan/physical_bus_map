@@ -23,4 +23,4 @@ class DigitDisplay:
         # idk if i should do this here, prolly not
 
         index = self.routes.index(rt)
-        self.displays.numbers(in_est, out_est, colon=True)
+        self.displays[index].numbers(in_est, out_est, colon=True)
