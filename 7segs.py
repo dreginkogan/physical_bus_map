@@ -6,7 +6,5 @@ clear = [0, 0, 0, 0]
 
 tm.write(clear)
 time.sleep(1)
-s = 'what the sigma'
-tm.scroll(s, delay=250)
-time.sleep(2)
-print("yay")
+
+tm.numbers(26, 16, colon=True)
