@@ -6,7 +6,7 @@ with open('nodes.json') as f:
 with open('segments.json') as f:
     segments_dict = json.load(f)
 
-with open('routes.json') as f:
+with open('routes.json') as f: # maybe make it also return bus stop coords here??
     routes_dict = json.load(f)
 
 def distance(a_coord, b_coord):
