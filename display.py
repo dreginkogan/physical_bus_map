@@ -68,7 +68,7 @@ def update_estimates(state: State):
 
     for estimate in estimates_dict:
         print(estimate)
-        print(estimate["prdctdn"])
+        print(estimates_dict[estimate]["prdctdn"])
         print()
         
 
