@@ -67,7 +67,7 @@ def update_estimates(state: State):
     display = ["--", "--", "--", "--", "--", "--", "--", "--", "--", "--"]
 
     # for estimate in estimates_list:
-
+    print(estimates_list)
     print(estimates_list["87INBOUND"])
         
 
