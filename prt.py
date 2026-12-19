@@ -87,14 +87,14 @@ def update_state_from_prt(state: State):
                     predictions_dict.update({pred["rt"]+pred["rtdir"]: prd})
             
 
-        print(predictions_data)
+        print(predictions_dict)
 
 
   
 
 
         state.busses = vehicles_list
-        #state.estimates = blablabla blebleble
+        state.estimates = predictions_data
 
     except Exception as e:
         print(f"Error: {e}")
