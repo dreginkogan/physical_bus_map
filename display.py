@@ -78,7 +78,7 @@ def update_estimates(state: State):
         prd = estimates_dict[estimate]["prdctdn"]
         prd = "0" if prd=="DUE" else prd # haha pord
 
-        display[routes_list.index(rt)+dr] = prd
+        display[routes_list.index(rt)*2+dr] = prd
 
     print(display)
 
