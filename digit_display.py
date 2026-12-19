@@ -1,5 +1,4 @@
 import tm1637
-import time
 
 class DigitDisplay:
     # hardcode pins here:
