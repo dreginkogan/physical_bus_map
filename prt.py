@@ -80,6 +80,8 @@ def update_state_from_prt(state: State):
         #         pred = {"dir": predictions_data[route][rtdir]}
 
         for pred in predictions_data['bustime-response']['prd']:
+            print(pred)
+            print()
             prd = {"prdctdn": pred["prdctdn"], "stpid": pred["stpid"], "stpnm": pred["stpnm"]}
 
             if pred["rt"]+pred["rtdir"] in predictions_dict:
@@ -94,7 +96,7 @@ def update_state_from_prt(state: State):
 
 
         state.busses = vehicles_list
-        state.estimates = predictions_data
+        state.estimates = predictions_dict
 
     except Exception as e:
         print(f"Error: {e}")
