@@ -84,8 +84,8 @@ def update_state_from_prt(state: State):
             prd = {"prdctdn": pred["prdctdn"], "stpid": pred["stpid"], "stpnm": pred["stpnm"]}
             print(prd)
             print(pred["rt"]+pred["rtdir"])
-            if int(prd["prdctdn"]) < (predictions_dict[pred["rt"]+pred["rtdir"]]["prdctdn"]) or prd["prdctdn"]=="DUE":
-                predictions_dict.update({pred["rt"]+pred["rtdir"]: prd})
+            # if int(prd["prdctdn"]) < (predictions_dict[pred["rt"]+pred["rtdir"]]["prdctdn"]) or prd["prdctdn"]=="DUE":
+            predictions_dict.update({pred["rt"]+pred["rtdir"]: prd})
         
 
         print(predictions_dict)
