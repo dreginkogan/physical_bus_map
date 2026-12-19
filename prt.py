@@ -88,7 +88,7 @@ def update_state_from_prt(state: State):
             predictions_dict.update({pred["rt"]+pred["rtdir"]: prd})
         
 
-        # print(predictions_dict)
+        print(predictions_dict)
 
         state.busses = vehicles_list
         state.estimates = predictions_dict
