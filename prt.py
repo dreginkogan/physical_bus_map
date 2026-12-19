@@ -79,11 +79,13 @@ def update_state_from_prt(state: State):
         #     if route in predictions_data['rt']:
         #         pred = {"dir": predictions_data[route][rtdir]}
 
+        # sometimes doubles stops??
         for pred in predictions_data['bustime-response']['prd']:
             prd = {"prdctdn": pred["prdctdn"], "stpid": pred["stpid"], "stpnm": pred["stpnm"]}
             print(prd)
             print(pred["rt"]+pred["rtdir"])
             if pred["rt"]+pred["rtdir"] in predictions_dict:
+                print(int(prd["prdctdn"]))
                 if int(prd["prdctdn"]) < (predictions_dict[pred["rt"]+pred["rtdir"]]["prdctdn"]) or prd["prdctdn"]=="DUE":
                     predictions_dict.update({pred["rt"]+pred["rtdir"]: prd})
             
