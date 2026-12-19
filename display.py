@@ -66,9 +66,10 @@ def update_estimates(state: State):
 
     display = ["--", "--", "--", "--", "--", "--", "--", "--", "--", "--"]
 
-    # for estimate in estimates_list:
-    print(estimates_dict)
-    # print(estimates_dict["54OUTBOUND"])
+    for estimate in estimates_dict:
+        print(estimate)
+        print(estimate["prdctdn"])
+        print()
         
 
 
