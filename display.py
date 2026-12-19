@@ -76,5 +76,6 @@ def display_loop(state_mgr: StateManager):
     while True:
         with state_mgr as state:
             update_display(state)
+            update_estimates(state)
 
         sleep(15)
