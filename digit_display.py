@@ -3,8 +3,8 @@ import time
 
 class DigitDisplay:
     # hardcode pins here:
-    clks = [27, None, None, None, None]
-    dios = [17, None, None, None, None]
+    clks = [27, None, 27, None, None]
+    dios = [17, None, 17, None, None]
 
     displays = []
     clear = [0, 0, 0, 0]
@@ -18,9 +18,6 @@ class DigitDisplay:
             self.displays.append(tm)
 
     def display_estimate(self, rt, in_est, out_est):
-        # 0 for here, or set to arrive now
-        # '-' for no prediction available
-        # idk if i should do this here, prolly not
 
         index = self.routes.index(rt)
         self.displays[index].numbers(in_est, out_est, colon=True)

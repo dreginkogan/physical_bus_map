@@ -6,6 +6,7 @@ import json
 from state import State, StateManager
 
 from coord_to_led import coords_to_led
+from digit_display import DigitDisplay
 
 LED_PIN = board.D18 # fyi this has to run on rpi, will throw errors if just ran on laptop 
 LED_COUNT = 362
@@ -15,6 +16,9 @@ stop_color = "333333" # make stops white for now, temporary
 
 # auto_write = False means that changes won't show until pixels.show() is called
 pixels = neopixel.NeoPixel(LED_PIN, LED_COUNT, brightness=BRIGHTNESS, auto_write=False)
+
+digs = DigitDisplay([64]) # just 64 for now, temp
+
 
 with open('routes.json') as f:
     routes_data = json.load(f)
@@ -81,6 +85,8 @@ def update_estimates(state: State):
         display[routes_list.index(rt)*2+dr] = prd
 
     print(display)
+
+    digs.display_estimate("64", display[4], display[5])
 
 
 def display_loop(state_mgr: StateManager):
