@@ -62,13 +62,13 @@ def update_display(state: State):
     pass
 
 def update_estimates(state: State):
-    estimates_list = State.estimates
+    estimates_dict = State.estimates
 
     display = ["--", "--", "--", "--", "--", "--", "--", "--", "--", "--"]
 
     # for estimate in estimates_list:
-    print(estimates_list)
-    print(estimates_list["54OUTBOUND"])
+    print(estimates_dict)
+    # print(estimates_dict["54OUTBOUND"])
         
 
 
