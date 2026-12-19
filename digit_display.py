@@ -1,4 +1,5 @@
 from tm1637 import TM1637
+# ^ has errors with this on the pi
 
 class DigitDisplay:
     # hardcode pins here:
