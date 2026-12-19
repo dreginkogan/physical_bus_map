@@ -16,6 +16,10 @@ stop_color = "333333" # make stops white for now, temporary
 # auto_write = False means that changes won't show until pixels.show() is called
 pixels = neopixel.NeoPixel(LED_PIN, LED_COUNT, brightness=BRIGHTNESS, auto_write=False)
 
+with open('routes.json') as f:
+    routes_data = json.load(f)
+    routes_list = routes_data["ROUTES"].keys()
+
 def hex_to_rgb(value):
     value = value.lstrip('#')
     lv = len(value)
@@ -67,10 +71,16 @@ def update_estimates(state: State):
     display = ["--", "--", "--", "--", "--", "--", "--", "--", "--", "--"]
 
     for estimate in estimates_dict:
-        print(estimate)
-        print(estimates_dict[estimate]["prdctdn"])
-        print()
-        
+        rt = estimate[:2]
+        dr = estimate[2:]
+        dr = 0 if dr=="INBOUND" else 1
+
+        prd = estimates_dict[estimate]["prdctdn"]
+        prd = "0" if prd=="DUE" else prd # haha pord
+
+        display[routes_list.index(rt)+dr] = prd
+
+    print(display)
 
 
 def display_loop(state_mgr: StateManager):
