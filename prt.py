@@ -82,26 +82,19 @@ def update_state_from_prt(state: State):
         # sometimes doubles stops??
         for pred in predictions_data['bustime-response']['prd']:
             prd = {"prdctdn": pred["prdctdn"], "stpid": pred["stpid"], "stpnm": pred["stpnm"]}
-            print(prd)
-            print(pred["rt"]+pred["rtdir"])
+            # print(prd)
+            # print(pred["rt"]+pred["rtdir"])
             # if int(prd["prdctdn"]) < (predictions_dict[pred["rt"]+pred["rtdir"]]["prdctdn"]) or prd["prdctdn"]=="DUE":
             predictions_dict.update({pred["rt"]+pred["rtdir"]: prd})
         
 
-        print(predictions_dict)
-
-
-  
-
+        # print(predictions_dict)
 
         state.busses = vehicles_list
         state.estimates = predictions_dict
 
     except Exception as e:
         print(f"Error: {e}")
-
-
-    # state.busses
 
 def prt_loop(state_mgr: StateManager):
     while True:

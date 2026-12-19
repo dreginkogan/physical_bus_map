@@ -61,9 +61,20 @@ def update_display(state: State):
 
     pass
 
+def update_estimates(state: State):
+    estimates_list = State.estimates
+
+    display = ["--", "--", "--", "--", "--", "--", "--", "--", "--", "--"]
+
+    # for estimate in estimates_list:
+
+    print(estimates_list["87INBOUND"])
+        
+
+
 def display_loop(state_mgr: StateManager):
     while True:
         with state_mgr as state:
             update_display(state)
 
-        sleep(5)
+        sleep(15)
