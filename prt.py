@@ -93,9 +93,6 @@ def update_state_from_prt(state: State):
         state.busses = vehicles_list
         state.estimates = predictions_dict
 
-        print(state.busses)
-        print(state.estimates)
-
     except Exception as e:
         print(f"Error: {e}")
 
