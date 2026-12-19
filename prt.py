@@ -70,12 +70,27 @@ def update_state_from_prt(state: State):
         predictions_data = xmltodict.parse(
                         requests.get(
                             f"http://realtime.portauthority.org/bustime/api/v3/getpredictions?key={PRT_API_KEY}&stpid={stp_ids_list}&rt={routes_list}&rtpidatafeed=Port Authority Bus"
-                        ).text
+                        ).text, force_list="prd"
         ) # this works, now i just need to extract the data I want
 
-        print(predictions_data)
+        # set all displays to '-', and then only update the ones that return preds
+        predictions_dict = {}
+        # for route in routes_dict.keys():
+        #     if route in predictions_data['rt']:
+        #         pred = {"dir": predictions_data[route][rtdir]}
 
-        # estimates should be a dict. provides estimate for both inbound and outbound
+        for pred in predictions_data['bustime-response']['prd']:
+            print(pred['rt'])
+            print(pred['rtdir'])
+            print(pred["prdctdn"])
+            print()
+            
+
+
+
+
+  
+
 
         state.busses = vehicles_list
         #state.estimates = blablabla blebleble
