@@ -18,7 +18,7 @@ pixels = neopixel.NeoPixel(LED_PIN, LED_COUNT, brightness=BRIGHTNESS, auto_write
 
 with open('routes.json') as f:
     routes_data = json.load(f)
-    routes_list = routes_data["ROUTES"].keys()
+    routes_list = list(routes_data["ROUTES"].keys())
 
 def hex_to_rgb(value):
     value = value.lstrip('#')
