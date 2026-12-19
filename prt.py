@@ -80,13 +80,14 @@ def update_state_from_prt(state: State):
         #         pred = {"dir": predictions_data[route][rtdir]}
 
         for pred in predictions_data['bustime-response']['prd']:
-            print(pred['rt'])
-            print(pred['rtdir'])
-            print(pred["prdctdn"])
-            print()
+            prd = {"prdctdn": pred["prdctdn"], "stpid": pred["stpid"], "stpnm": pred["stpnm"]}
+
+            if prd["rt"]+prd["rtdir"] in predictions_dict:
+                if prd["prdctdn"] < predictions_dict[prd["rt"]+prd["rtdir"]]["prdctdn"]:
+                    predictions_dict.update({prd["rt"]+prd["rtdir"]: prd})
             
 
-
+        print(predictions_data)
 
 
   
