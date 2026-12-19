@@ -9,7 +9,7 @@ class State:
     # estimates = dict() # values are seconds since epoch
 
     busses = list()
-    estimates = list()
+    estimates = dict()
 
     def __init__(self):
         self.last_state_update = None
