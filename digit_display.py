@@ -1,4 +1,4 @@
-import tm1637
+from tm1637 import TM1637
 
 class DigitDisplay:
     # hardcode pins here:
@@ -13,7 +13,7 @@ class DigitDisplay:
         self.routes = routes
 
         for i in range(len(routes)):
-            tm = tm1637.TM1637(clk=self.clks[i], dio=self.dios[i])
+            tm = TM1637(clk=self.clks[i], dio=self.dios[i])
             self.displays.append(tm)
 
     def display_estimate(self, rt, in_est, out_est):
