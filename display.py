@@ -68,7 +68,7 @@ def update_estimates(state: State):
 
     # for estimate in estimates_list:
     print(estimates_list)
-    print(estimates_list["87INBOUND"])
+    print(estimates_list["54OUTBOUND"])
         
 
 
