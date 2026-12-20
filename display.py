@@ -85,7 +85,9 @@ def update_estimates(state: State):
         display[routes_list.index(rt)*2+dr] = prd
 
     print(display)
-
+    
+    digs.display_estimate("88", display[0], display[1])
+    digs.display_estimate("86", display[2], display[3])
     digs.display_estimate("64", display[4], display[5])
 
 

@@ -3,8 +3,8 @@ from tm1637 import TM1637
 
 class DigitDisplay:
     # hardcode pins here:
-    clks = [27, None, 27, None, None]
-    dios = [17, None, 17, None, None]
+    clks = [27, 24, 10, None, None]
+    dios = [17, 23, 9, None, None]
 
     displays = []
     clear = [0, 0, 0, 0]
