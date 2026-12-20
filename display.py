@@ -17,7 +17,7 @@ stop_color = "333333" # make stops white for now, temporary
 # auto_write = False means that changes won't show until pixels.show() is called
 pixels = neopixel.NeoPixel(LED_PIN, LED_COUNT, brightness=BRIGHTNESS, auto_write=False)
 
-digs = DigitDisplay([64]) # just 64 for now, temp
+digs = DigitDisplay(["64"]) # just 64 for now, temp
 
 
 with open('routes.json') as f:
