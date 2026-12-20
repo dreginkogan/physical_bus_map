@@ -85,7 +85,9 @@ def update_estimates(state: State):
         display[routes_list.index(rt)*2+dr] = prd
 
     print(display)
-    
+
+    # i observed and the estimates dont seem to line up with the shown bus locations
+    # maybe multiple estimates for one bus return, and it doesnt show the soonest one?
     digs.display_estimate("88", display[0], display[1])
     digs.display_estimate("86", display[2], display[3])
     digs.display_estimate("64", display[4], display[5])
@@ -97,4 +99,4 @@ def display_loop(state_mgr: StateManager):
             update_display(state)
             update_estimates(state)
 
-        sleep(15)
+        sleep(1) # temporarily this fast
