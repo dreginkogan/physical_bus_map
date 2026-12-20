@@ -20,5 +20,5 @@ class DigitDisplay:
     def display_estimate(self, rt, in_est, out_est):
         index = self.routes.index(rt)
         in_est = "0" + in_est if len(in_est) == 1 else in_est
-        out_est = "0" + out_est if len(out_est) == 1 else in_est
+        out_est = "0" + out_est if len(out_est) == 1 else out_est
         self.displays[index].show(in_est+out_est)
