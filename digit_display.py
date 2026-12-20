@@ -19,4 +19,4 @@ class DigitDisplay:
 
     def display_estimate(self, rt, in_est, out_est):
         index = self.routes.index(rt)
-        self.displays[index].numbers(int(in_est), int(out_est), colon=True)
+        self.displays[index].show(in_est+out_est)
